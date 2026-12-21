@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jaipur Land Portal | Land, Made Clear</title>
+<meta name="description" content="Explore Jaipur land listings, verify ownership records, and manage plot registration through the Jaipur Land Portal.">
+<link rel="stylesheet" href="css/style.css"></head><body><div class="w">
+<div class="top nav"><b class="brand" onclick="goHome()" style="cursor:pointer"><span class="brand-icon">J</span><span>JAIPUR <span class="brand-light">LAND PORTAL</span><small>LAND, MADE CLEAR</small></span></b><div class="nl"><a onclick="goHome()">Home</a><a onclick="goMkt()">Buy plots</a><a onclick="goSell()">Sell plot</a><a onclick="goReg()">Registration</a><a onclick="goVerify()">Verify ownership</a><a onclick="goTrack()">Track booking</a><a onclick="goMyLand()">My plot &amp; land tax</a><a onclick="goLogin()">Login</a><details class="site-settings"><summary>⚙ Settings</summary><div class="settings-menu"><label for="themeSelect">Theme</label><select id="themeSelect" onchange="setPortalTheme(this.value)"><option value="light">Light</option><option value="dark">Dark</option></select><label for="languageSelect">Language</label><select id="languageSelect" onchange="setPortalLanguage(this.value)"><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option></select><label for="fontSizeSelect">Font size</label><select id="fontSizeSelect" onchange="setPortalFontSize(this.value)"><option value="small">Small (90%)</option><option value="medium">Default (100%)</option><option value="large">Large (115%)</option></select></div></details><span id="who" hidden><span class="chip" id="whoT"></span><button class="btn s" onclick="logout()">Logout</button></span></div></div>
+
+<div id="vLogin"><div class="hero home-hero"><div class="band"><svg class="hh" viewBox="0 0 800 120" preserveAspectRatio="none"><path d="M0 120 L0 70 L80 30 L160 75 L250 20 L340 80 L430 35 L520 85 L620 25 L720 70 L800 40 L800 120Z" fill="#fff"/></svg><span class="tag2">JAIPUR, RAJASTHAN <span class="tag-dot">·</span> PROPERTY, WITH CLARITY</span>
+<h1 data-i18n-html="hero.heading">Your next plot in <span class="hero-city">Jaipur</span></h1><p>Explore thoughtfully presented land listings, verify ownership details and move from discovery to registration with confidence.</p>
+<div class="kp" id="hk"></div><div class="cta"><button class="btn w2" onclick="goMkt()">Browse plots for sale →</button><button class="btn o2" onclick="goSell()">Sell your plot</button><button class="btn o2" onclick="goReg()">Registration &amp; fees</button></div></div></div>
+<h2 class="sec">Our services</h2><p class="secp">Plot kharidne se registry tak sab kuch online.</p>
+<div class="sv"><div class="c2" onclick="openService('buy')"><div class="ic">🏞️</div><b>Buy a plot</b><span>Photos, price aur owner history ke saath listings.</span></div>
+<div class="c2" onclick="openService('sell')"><div class="ic">🏷️</div><b>Sell your plot</b><span>Owner login karke apna plot list karo.</span></div>
+<div class="c2" onclick="openService('registration')"><div class="ic">📜</div><b>Sale-deed registration</b><span>Documents, process aur duty calculator.</span></div>
+<div class="c2" onclick="openService('verify')"><div class="ic">🔎</div><b>Verify ownership</b><span>Plot ID ya owner ke naam se register search.</span></div>
+<div class="c2" onclick="openService('track')"><div class="ic">📍</div><b>Track booking</b><span>Booking ID se status dekho.</span></div>
+<div class="c2" onclick="openService('land')"><div class="ic">🧾</div><b>My plot &amp; land tax</b><span>Login karke apna plot, tax aur requests dekho.</span></div></div>
+<h2 class="sec">Featured plots</h2><p class="secp">Abhi listed kuch plots.</p><div class="pg" id="feat"></div>
+<div class="card rq" id="pub"><h3>Public plot register</h3><p>Koi bhi plot ID ya owner ka naam search karke registered owner, deed aur value dekh sakta hai.</p>
+<div class="srch"><input type="text" id="pq" placeholder="Search plot ID / owner / colony" oninput="pubRender()"><select id="pc" onchange="pubRender()"></select></div>
+<div class="tw" style="max-height:340px" id="pt"></div></div><div id="pd"></div>
+<h2 class="sec">How buying works</h2><div class="sv"><div class="c2"><div class="ic">1️⃣</div><b>Browse</b><span>Alag-alag angle ki photos aur price dekho.</span></div><div class="c2"><div class="ic">2️⃣</div><b>Documents</b><span>Aadhaar, PAN, photo, address proof do.</span></div><div class="c2"><div class="ic">3️⃣</div><b>Token pay</b><span>1% booking token se plot hold.</span></div><div class="c2"><div class="ic">4️⃣</div><b>Registry</b><span>Verification ke baad sale deed aur owner change.</span></div></div>
+<h2 class="sec">FAQ</h2>
+<details><summary>Kya yahan asli payment hota hai?</summary><p>Nahi, ye prototype hai. Payment, OTP aur login demo hain. Asli use ke liye backend, SMS aur payment gateway chahiye.</p></details>
+<details><summary>Price kahan se aaya?</summary><p>2026 ki asking-price listings par based indicative rate hai, official DLC rate nahi.</p></details>
+<details><summary>Kharidne ke liye kaun se documents chahiye?</summary><p>Aadhaar, PAN, passport photo, address proof; loan hai to sanction letter.</p></details>
+<details><summary>Plot beechna ho to?</summary><p>Registered owner ke mobile se OTP login karo, dashboard mein "Sell this plot" se list karo aur photos upload karo.</p></details>
+</div>
+<div id="vAuth" hidden><div class="auth-page"><div class="band"><span class="tag2">JAIPUR LAND PORTAL</span><h1 style="font-size:32px">Sign in to your account</h1><p>Choose your account type to continue to your dashboard or selected land service.</p></div><div class="card lg" id="loginPanel">
+<h3>Welcome to your land dashboard</h3><p>Sign in to view your plots, bookings and land services.</p>
+<div class="tabs"><button class="btn" id="tC" onclick="lt('c')">Plot Owner</button><button class="btn s" id="tO" onclick="lt('o')">Sub-Registrar</button></div>
+<div id="lc"><label class="f">Registered mobile number</label><input type="text" id="mob" inputmode="numeric" maxlength="10" placeholder="98290 10001">
+<div id="otpb" hidden><label class="f">Demo OTP for this account: <b id="demoOtp"></b></label><input type="text" id="otp" inputmode="numeric" maxlength="6" placeholder="6-digit OTP"></div>
+<button class="btn" id="otpBtn" onclick="sendOtp()" style="margin-top:12px">Send OTP</button>
+<div class="demo" id="dm"></div><p style="font-size:12px">Account row par click karke mobile aur OTP fill karein. Demo accounts only.</p></div>
+<div id="lo" hidden><label class="f">Sub-Registrar ID</label><input type="text" id="oid" placeholder="ARAVIND"><label class="f">Password</label><input type="password" id="opw" placeholder="naksha@123">
+<button class="btn" onclick="offLogin()" style="margin-top:12px">Login</button><p style="font-size:12px">Demo: <b>ARAVIND</b> / <b>naksha@123</b></p></div>
+<div class="err" id="err"></div></div></div></div>
+<div id="vMkt" hidden></div><div id="vBuy" hidden></div><div id="vCit" hidden></div><div id="vService" hidden></div><div id="vRegistration" hidden></div><div id="vVerify" hidden></div><div id="vTrack" hidden></div><div id="vLand" hidden></div>
+
+<div id="vOff" hidden><div class="card rq" id="bkC"></div><div class="card rq" id="saleC"></div><div class="card rq"><h3>Citizen requests (review queue)</h3><div class="tw" id="reqT"></div></div><div class="steps" id="steps"></div>
+<div class="main">
+<div class="card"><canvas id="cv"></canvas>
+<div class="tg">
+<label><input type="checkbox" checked onchange="S.v.p=this.checked;draw()"> Parcels (legacy)</label>
+<label><input type="checkbox" checked onchange="S.v.b=this.checked;draw()"> Buildings (drone)</label>
+<label><input type="checkbox" checked onchange="S.v.g=this.checked;draw()"> GNSS points</label>
+</div>
+<p id="hint">Map par kisi parcel par click karke uski details dekho.</p></div>
+<div class="card" id="panel"></div>
+</div>
+</div>
+</div>
+<script src="js/tool.js"></script>
+<script src="js/portal.js"></script><script src="js/i18n.js"></script><div class="w foot"><div class="fc"><div><b>JAIPUR LAND PORTAL</b>Explore Jaipur property with clearer listings, ownership details and land services in one place.</div><div><b>Services</b><a onclick="goMkt()">Buy plots</a><a onclick="goSell()">Sell plot</a><a onclick="goReg()">Registration &amp; fees</a><a onclick="goTrack()">Track booking</a></div><div><b>Demo access</b>All owner credentials are listed on the Login page.<br>Sub-Registrar: ARAVIND / naksha@123</div></div>
+</div></body></html>
